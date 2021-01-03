@@ -4,15 +4,13 @@
 
 Melee was built on the HAL sysdolphin engine, or HSD for short. Developed in secret, the aim was to produce working development-kits for developers before Nintendo had done so themselves. It took the Yamanashi studio about three weeks to create. More information can be found [here](https://www.hallab.co.jp/eng/works/detail/002774/).
 
-From here on out, I will be referring to the "Melee engine" as HSD.
-
-## HSD Objects
+From here on out, I will be referring to the underlying engine Melee runs on as HSD.
 
 INSERT GRAPHIC HERE EXPLAINING PIPLELINE
 
 HSD has many object types. Nearly everything in the game is built on and using these objects. For the purpose of Training Mode, not all object types are needed. I will be describing the relevant ones below.
 
-### GObj - General Object
+## GObj - General Object
 The GObj is the most fundamental object in HSD. It can be seen as the "building block" of HSD, as other objects must be linked to a GObj to function. Below will detail some of the data a GObj contains. This will contain some information not yet explained, so if this is your first reading it is recommended to come back to this after learning about the different object types.
 
 | Value | Description |
@@ -27,12 +25,24 @@ The GObj is the most fundamental object in HSD. It can be seen as the "building 
 | `hsd_object` | Points to the object this GObj contains. A GObj can only contain one `hsd_object`, either model data or a camera. If neither are needed, it can also contain no `hsd_object`. |
 | `userdata` | Points an allocation containing all data this GObj needs to function. Oftentimes this points to a structure |
 
-#### GObj Updating
+### GObj Updating
 Creating a GObj will insert it into the process queue, which will make the game update it once every frame. It is updated by firing off the `procs` assigned to it upon initialization. All logic this GObj need should be handled via these `procs`. A GObj can contain many `procs` and each is assigned a priority number so its order of operation can be defined. It is also important to note that GObj's are self contained, and upon being updated, will only have access to it's own data (`userdata`) (and any static variables of course), therefore it is important to give a GObj most everything it needs upon initialization. 
 
-#### Using `hsd_objects`
-GObj's become very powerful when an `hsd_object` is assigned to it. A GObj can only contain one `hsd_object`, either model data (JOBJ) or a camera (COBJ). 
-When using a JOBJ, the `gx_cb` will be used to draw the JOBJ onscreen
+### Using `hsd_objects`
+GObj's become very powerful when an `hsd_object` is assigned to it. A GObj can only contain one `hsd_object`, either model data (JOBJ) or a camera (COBJ). When assigned a JOBJ, the GObj's `gx_cb` will be used to draw the JOBJ onscreen when a CObj requests it to. When assigned a CObj, the GObj's `gx_cb` will be used to fire off all GObj's `gx_cbs` with a matching `gx_link`, effectively rendering them all.
+
+
+## JObj - Joint Object
+JObj's are joints which can be linked to form skeleton-like structures. Each JObj has its own scale, rotation, and transform values, which will be passed onto children JObj's. By themselves, JObj's cannot do much from a visual perspective. They must contain DObj's which will be detailed below.
+
+
+## DObj - Display Object
+DObj's ultimately contain all visual information. Without going into much detail, they are comprised of MObj's (material data), TObj's (texture info), and PObj's (polygon info). All of these combined allow for the creation of detailed 3D objects.
+
+
+## AObj - Animation Object
+In short, AObj's contain different "tracks" that animate aspects of JObj's and MObj's and TObj's, e.g. animating scale of a JObj, swapping texture of a TObj, changing color/alpha of an MObj.
+
 
 # Melee 
 
