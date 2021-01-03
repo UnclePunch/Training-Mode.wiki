@@ -8,21 +8,31 @@ From here on out, I will be referring to the "Melee engine" as HSD.
 
 ## HSD Objects
 
+INSERT GRAPHIC HERE EXPLAINING PIPLELINE
+
 HSD has many object types. Nearly everything in the game is built on and using these objects. For the purpose of Training Mode, not all object types are needed. I will be describing the relevant ones below.
 
 ### GObj - General Object
-The GObj is the most fundamental object in HSD. It can be seen as the "building block" of HSD. Below will detail the different types of data a GObj contains.
+The GObj is the most fundamental object in HSD. It can be seen as the "building block" of HSD, as other objects must be linked to a GObj to function. Below will detail some of the data a GObj contains. This will contain some information not yet explained, so if this is your first reading it is recommended to come back to this after learning about the different object types.
 
 | Value | Description |
 | ---- | ----------- |
-| `entity_class` | The major classification of the object. GObj's can be looked up/iterated through via linked lists. There exists one list for every `entitiy class`. |
-| `value` | description. |
-| `value` | description. |
-| `value` | description. |
+| `entity_class` | The major classification of the object. There exists a linked list of GObj's for every `entity_class`. |
+| `gx_link` | A way for a CObj to identify a GObj and decide if it should render it's contents. |
+| `gx_pri` | Draw priority for this GObj within the CObj. |
+| `next` | Points to the next created GObj. |
+| `previous` | Points to the previously created GObj. |
+| `gx_cb` | Function pointer that handles drawing the GObj contents onscreen. |
+| `proc` | Structure pointer that contains various callbacks that dictate this GObj's per frame behavior. |
+| `hsd_object` | Points to the object this GObj contains. A GObj can only contain one `hsd_object`, either model data or a camera. If neither are needed, it can also contain no `hsd_object`. |
+| `userdata` | Points an allocation containing all data this GObj needs to function. Oftentimes this points to a structure |
 
-Creating a GObj will insert it into the process queue, which will make the game update it once every frame. With the most basic implementation, GObj's can only execute a per-frame callback and contain a pointer to a data allocation. It is also important to note that GObj's are self contained and upon being updated, only have access to it's own data. Therefore it is important to give a GObj everything it needs upon initialization. 
+#### GObj Updating
+Creating a GObj will insert it into the process queue, which will make the game update it once every frame. It is updated by firing off the `procs` assigned to it upon initialization. All logic this GObj need should be handled via these `procs`. A GObj can contain many `procs` and each is assigned a priority number so its order of operation can be defined. It is also important to note that GObj's are self contained, and upon being updated, will only have access to it's own data (`userdata`) (and any static variables of course), therefore it is important to give a GObj most everything it needs upon initialization. 
 
-
+#### Using `hsd_objects`
+GObj's become very powerful when an `hsd_object` is assigned to it. A GObj can only contain one `hsd_object`, either model data (JOBJ) or a camera (COBJ). 
+When using a JOBJ, the `gx_cb` will be used to draw the JOBJ onscreen
 
 # Melee 
 
