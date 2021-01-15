@@ -41,8 +41,18 @@ The GObj is the most fundamental object in HSD. It can be seen as the "building 
 Creating a GObj will insert it into the process queue, which will make the game update it once every frame. It is updated by firing off the `procs` assigned to it upon initialization. All logic this GObj need should be handled via these `procs`. A GObj can contain many `procs` and each is assigned a priority number so its order of operation can be defined. It is also important to note that GObj's are self contained, and upon being updated, will only have access to it's own data (`userdata`) (and any static variables of course), therefore it is important to give a GObj most everything it needs upon initialization. 
 
 ### Using `hsd_objects` <a name="gobjobjects"></a>
-GObj's become very powerful when an `hsd_object` is assigned to it. A GObj can only contain one `hsd_object`, either model data (JOBJ) or a camera (COBJ). When assigned a JOBJ, the GObj's `gx_cb` will be used to draw the JOBJ onscreen when a CObj requests it to. When assigned a CObj, the GObj's `gx_cb` will be used to fire off all GObj's `gx_cbs` with a matching `gx_link`, effectively rendering them all.
+GObj's become very powerful when an `hsd_object` is assigned to it. A GObj can only contain one `hsd_object`, either model data (JOBJ) or a camera (COBJ). When assigned a JObj, the GObj's `gx_cb` will be used to draw the JObj onscreen when a CObj requests it to. When assigned a CObj, the GObj's `gx_cb` will be used to fire off all GObj's `gx_cbs` with a matching `gx_link`, effectively rendering them all.
 
+### Rendering a `GObj` <a name="gobjrender"></a>
+When a GObj contains a JObj as its `hsd_object`, it must be rendered using a `gx_cb`. You can add a `gx_cb` by calling `GObj_AddGXLink`. 
+
+| Arg | Description |
+| ---- | ----------- |
+| `gobj` | Pointer to the GObj. |
+| `gx_cb` | Pointer to the function to render. |
+| `gx_pri` | int, Draw priority for this GObj within the CObj. Lower = drawn sooner. |
+
+If you require no additional logic and want to unconditionally render its JObj, you can use function `GXLink_Common` as the `gx_cb`.
 
 ## JObj - Joint Object <a name="jobj"></a>
 JObj's are joints which can be linked to form skeleton-like structures. Each JObj has its own scale, rotation, and transform values, which will be passed onto children JObj's. By themselves, JObj's cannot do much from a visual perspective. They must contain DObj's which will be detailed below.
