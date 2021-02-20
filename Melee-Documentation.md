@@ -14,7 +14,7 @@
 
 ![HAL Sysdolphin](https://i.imgur.com/cenJLPP.png)
 
-Melee was built on the HAL sysdolphin engine, or HSD for short. Developed in secret, the aim was to produce working development-kits for developers before Nintendo had done so themselves. It took the Yamanashi studio about three weeks to create. More information can be found [here](https://www.hallab.co.jp/eng/works/detail/002774/).
+Melee was built on the HAL sysdolphin engine, or HSD for short. Developed in secret, the aim was to produce working development-kits for developers before Nintendo had done so themselves. It took the Yamanashi studio about three weeks to create. More information can be found [here](https://web.archive.org/web/20201204081512/https://www.hallab.co.jp/eng/works/detail/002774/).
 
 From here on out, I will be referring to the underlying engine Melee runs on as HSD.
 
