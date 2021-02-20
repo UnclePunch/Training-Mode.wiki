@@ -50,6 +50,7 @@ When a GObj contains a JObj as its `hsd_object`, it must be rendered using a `gx
 | ---- | ----------- |
 | `gobj` | Pointer to the GObj. |
 | `gx_cb` | Pointer to the function to render. |
+| `gx_link` | int, Identifier for a CObj to know whether or not to render this GObj's contents. |
 | `gx_pri` | int, Draw priority for this GObj within the CObj. Lower = drawn sooner. |
 
 If you require no additional logic and want to unconditionally render its JObj, you can use function `GXLink_Common` as the `gx_cb`.
