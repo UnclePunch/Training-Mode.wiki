@@ -5,7 +5,7 @@ Welcome to the Training-Mode wiki! If you are new to this wiki, it is recommende
 
 | Link | Description |
 | ---- | ----------- |
-| [HSD Documentation](https://github.com/UnclePunch/Training-Mode/wiki/Melee-Documentation) | Information on how HSD, Melee's engine, functions. |
-| [Training Mode Documentation](https://github.com/UnclePunch/Training-Mode/wiki/Melee-Documentation) | Details on how Training Mode interacts with the game. |
-| [Build Instructions](https://github.com/UnclePunch/Training-Mode/wiki/Build-Instructions) | Guide to building .dat files containing custom code and assets. |
+| [HSD Documentation](https://github.com/UnclePunch/Training-Mode/wiki/HSD-Documentation) | Information on how HSD, Melee's engine, functions. |
+| [Training Mode Documentation](https://github.com/UnclePunch/Training-Mode/wiki/HSD-Documentation) | Details on how Training Mode interacts with the game. |
+| [Build Instructions](https://github.com/UnclePunch/Training-Mode/wiki/HSD-Documentation) | Guide to building .dat files containing custom code and assets. |
 
