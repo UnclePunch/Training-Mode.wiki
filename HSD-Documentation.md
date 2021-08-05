@@ -28,7 +28,7 @@ The GObj is the most fundamental object in HSD. It can be seen as the "building 
 | Value | Description |
 | ---- | ----------- |
 | `entity_class` | The major classification of the object. There exists a linked list of GObj's for every `entity_class`. |
-| `gx_link` | A way for a CObj to identify a GObj and decide if it should render it's contents. |
+| `gx_link` | How a CObj identifies a GObj to decide if it should render it's contents. |
 | `gx_pri` | Draw priority for this GObj within the CObj. |
 | `next` | Points to the next created GObj. |
 | `previous` | Points to the previously created GObj. |
